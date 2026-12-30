@@ -17,18 +17,18 @@
 - **SikuliX / OpenCV template matching** often requires maintaining separate cropped `.png` button sets per environment.
 - **Full multimodal LLM agents** handle layout shifts, *but* calling an LLM on every step of a repeatable task is slow, non-deterministic, and expensive.
 
-**`apollo-record-replay` takes the practical middle ground:**
+**`apollo-replay` takes the practical middle ground:**
 
 1. **`record.py`** — captures real mouse clicks and typing with `pynput`, annotates each pre-click frame with a red dot, and asks a free multimodal LLM (Gemini Flash-Lite or OpenRouter) **once** to label each click into plain English inside `workflow.json`.
 2. **`replay.py`** — runs `workflow.json` deterministically using `POST https://api.odysseyai.dev/v1/apollo/click` (180M non-autoregressive UI grounding model) with **zero LLM calls**.
 
 ## Quickstart (3 Commands)
 
-> **Try before cloning:** Upload any screenshot to the **no-sign-in Playground** at [odysseyai.dev/api](https://odysseyai.dev/api). To get a free API key, sign in with **Google** or **GitHub** and generate one in a single click.
+> **Try before cloning:** Upload any screenshot to the **no-sign-in Playground** at [odysseyai.dev/playground](https://odysseyai.dev/playground). To get a free API key, sign in with **Google** or **GitHub** and generate one in a single click.
 
 ```bash
-git clone https://github.com/<your-username>/apollo-record-replay.git
-cd apollo-record-replay
+git clone https://github.com/odysseyai-dev/apollo-replay.git
+cd apollo-replay
 pip install -r requirements.txt
 ```
 
@@ -46,7 +46,7 @@ cp .env.example .env
 
 ```env
 ODYSSEY_API_KEY=ody_live_your_key_here
-ESCALATION_THRESHOLD=0.3
+ESCALATION_THRESHOLD=0.5
 
 # Used ONLY during record.py (zero LLM calls during replay.py)
 PLANNER_PROVIDER=gemini
@@ -116,8 +116,8 @@ Apollo Click (180M parameters, `< 350 MB` footprint, ephemeral in-memory inferen
 
 ## Links
 
-- **No-sign-in Playground & API Docs:** [odysseyai.dev/api](https://odysseyai.dev/api)
-- **Full Blog Tutorial:** `[Add your published blog URL]`
+- **No-sign-in Playground & API Docs:** [odysseyai.dev](https://odysseyai.dev)
+- **Full Blog Tutorial:** [PyAutoGUI locateOnScreen Alternative: Semantic UI Clicking in Python (2026)](https://odysseyai.dev/blog/pyautogui-locateonscreen-alternative-semantic-ui-clicking-in-python-2026)
 - **Apollo Click Release Post:** [odysseyai.dev/blog/introducing-apollo-click-gui-agent](https://odysseyai.dev/blog/introducing-apollo-click-gui-agent)
 
 ## License
