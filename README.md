@@ -7,8 +7,7 @@
 [](https://odysseyai.dev/api)
 
 
-
-<img src="demo.gif alt="Apollo Click Speed Comparison">
+![Apollo Click Speed Comparison](demo.gif)
 
 ---
 
